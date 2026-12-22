@@ -1,0 +1,60 @@
+Function: test1
+p -> {}
+y -> {}
+Function: test2
+p -> {y}
+y -> {p}
+Function: test3
+p -> {p1, y}
+y -> {p, p1}
+p1 -> {p, y}
+Function: test4
+p -> {q}
+q -> {p}
+Function: test5
+x -> {c}
+y -> {d}
+c -> {x}
+d -> {y}
+Function: test6
+p -> {q}
+q -> {p}
+Function: test7
+p -> {q}
+q -> {p}
+Function: test8
+r -> {p1, p2}
+p1 -> {r}
+p2 -> {r}
+Function: test9
+p1 -> {p2, p4}
+p2 -> {p1, p4}
+p3 -> {a}
+p4 -> {p1, p2}
+a -> {p3}
+Function: test10
+p1 -> {p2, p3}
+p2 -> {p1, p3}
+p3 -> {p1, p2}
+Function: test11
+p1 -> {p2, p3}
+p2 -> {p1}
+p3 -> {p1}
+Function: test12
+a -> {}
+a1 -> {}
+a2 -> {a3, p}
+a3 -> {a2, p}
+p -> {a2, a3}
+Function: test13
+a -> {r1, r2}
+r1 -> {a, r2}
+r2 -> {a, r1}
+Function: test_triple_pointer
+p -> {pp, ppp, r, s}
+pp -> {p, ppp, r, s}
+ppp -> {p, pp, r, s}
+r -> {p, pp, ppp, s}
+s -> {p, pp, ppp, r}
+Function: main
+r -> {}
