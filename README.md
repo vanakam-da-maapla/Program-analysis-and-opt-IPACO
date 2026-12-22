@@ -61,4 +61,4 @@ The `report.pdf` provides the consolidated documentation of the project, includi
 
 ---
 
-*This repository serves as a collection of coursework and project implementations exploring program analysis, performance evaluation, and optimization techniques.*
+*This repository serves as a collection of coursework and project implementations exploring program analysis, performance evaluation, and optimization techniques using LLVM and other compiler tools.*
