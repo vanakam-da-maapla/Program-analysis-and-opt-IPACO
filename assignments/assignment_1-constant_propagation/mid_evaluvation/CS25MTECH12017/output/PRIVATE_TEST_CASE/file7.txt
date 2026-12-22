@@ -1,0 +1,170 @@
+_Z20calculateDepthFactoriRi
+--------------------
+  %retval = alloca i32, align 4 ---> %retval=TOP
+  %n.addr = alloca i32, align 4 ---> %n.addr=TOP
+  %val.addr = alloca i32*, align 8 ---> %val.addr=TOP
+  store i32 %n, i32* %n.addr, align 4 ---> %n=BOTTOM, %n.addr=BOTTOM
+  store i32* %val, i32** %val.addr, align 8 ---> %val=BOTTOM, %val.addr=BOTTOM
+  %0 = load i32, i32* %n.addr, align 4 ---> %0=BOTTOM, %n.addr=BOTTOM
+  %cmp = icmp sle i32 %0, 0 ---> %0=BOTTOM, %cmp=BOTTOM
+  br i1 %cmp, label %if.then, label %if.end ---> %cmp=BOTTOM
+--------------------
+  store i32 1, i32* %retval, align 4 ---> %retval=1
+  br label %return
+--------------------
+  %1 = load i32, i32* %n.addr, align 4 ---> %1=BOTTOM, %n.addr=BOTTOM
+  %sub = sub nsw i32 %1, 1 ---> %1=BOTTOM, %sub=BOTTOM
+  %2 = load i32*, i32** %val.addr, align 8 ---> %2=BOTTOM, %val.addr=BOTTOM
+  %call = call noundef i32 @_Z20calculateDepthFactoriRi(i32 noundef %sub, i32* noundef nonnull align 4 dereferenceable(4) %2) ---> %2=BOTTOM, %call=TOP, %sub=BOTTOM
+  %add = add nsw i32 1, %call ---> %add=1, %call=TOP
+  store i32 %add, i32* %retval, align 4 ---> %add=1, %retval=1
+  br label %return
+--------------------
+  %3 = load i32, i32* %retval, align 4 ---> %3=1, %retval=1
+  ret i32 %3
+
+
+main
+--------------------
+  %retval = alloca i32, align 4 ---> %retval=TOP
+  %size = alloca i32, align 4 ---> %size=TOP
+  %depth = alloca i32, align 4 ---> %depth=TOP
+  %val = alloca i32, align 4 ---> %val=TOP
+  %i = alloca i32, align 4 ---> %i=TOP
+  %j = alloca i32, align 4 ---> %j=TOP
+  %k = alloca i32, align 4 ---> %k=TOP
+  %l = alloca i32, align 4 ---> %l=TOP
+  %result = alloca i32, align 4 ---> %result=TOP
+  %factor = alloca i32, align 4 ---> %factor=TOP
+  store i32 0, i32* %retval, align 4 ---> %retval=0
+  store i32 2, i32* %size, align 4 ---> %size=2
+  store i32 2, i32* %depth, align 4 ---> %depth=2
+  store i32 10, i32* %val, align 4 ---> %val=10
+  store i32 0, i32* %i, align 4 ---> %i=0
+  br label %for.cond
+--------------------
+  %0 = load i32, i32* %i, align 4 ---> %0=BOTTOM, %i=BOTTOM
+  %1 = load i32, i32* %size, align 4 ---> %1=2, %size=2
+  %cmp = icmp slt i32 %0, %1 ---> %0=BOTTOM, %1=2, %cmp=BOTTOM
+  br i1 %cmp, label %for.body, label %for.end53 ---> %cmp=BOTTOM
+--------------------
+  store i32 0, i32* %j, align 4 ---> %j=0
+  br label %for.cond1
+--------------------
+  %2 = load i32, i32* %j, align 4 ---> %2=BOTTOM, %j=BOTTOM
+  %3 = load i32, i32* %size, align 4 ---> %3=2, %size=2
+  %cmp2 = icmp slt i32 %2, %3 ---> %2=BOTTOM, %3=2, %cmp2=BOTTOM
+  br i1 %cmp2, label %for.body3, label %for.end50 ---> %cmp2=BOTTOM
+--------------------
+  store i32 0, i32* %k, align 4 ---> %k=0
+  br label %for.cond4
+--------------------
+  %4 = load i32, i32* %k, align 4 ---> %4=BOTTOM, %k=BOTTOM
+  %5 = load i32, i32* %size, align 4 ---> %5=2, %size=2
+  %cmp5 = icmp slt i32 %4, %5 ---> %4=BOTTOM, %5=2, %cmp5=BOTTOM
+  br i1 %cmp5, label %for.body6, label %for.end47 ---> %cmp5=BOTTOM
+--------------------
+  store i32 0, i32* %l, align 4 ---> %l=0
+  br label %for.cond7
+--------------------
+  %6 = load i32, i32* %l, align 4 ---> %6=BOTTOM, %l=BOTTOM
+  %7 = load i32, i32* %size, align 4 ---> %7=2, %size=2
+  %cmp8 = icmp slt i32 %6, %7 ---> %6=BOTTOM, %7=2, %cmp8=BOTTOM
+  br i1 %cmp8, label %for.body9, label %for.end ---> %cmp8=BOTTOM
+--------------------
+  %8 = load i32, i32* %i, align 4 ---> %8=BOTTOM, %i=BOTTOM
+  %9 = load i32, i32* %j, align 4 ---> %9=BOTTOM, %j=BOTTOM
+  %add = add nsw i32 %8, %9 ---> %8=BOTTOM, %9=BOTTOM, %add=BOTTOM
+  %10 = load i32, i32* %k, align 4 ---> %10=BOTTOM, %k=BOTTOM
+  %add10 = add nsw i32 %add, %10 ---> %10=BOTTOM, %add=BOTTOM, %add10=BOTTOM
+  %11 = load i32, i32* %l, align 4 ---> %11=BOTTOM, %l=BOTTOM
+  %add11 = add nsw i32 %add10, %11 ---> %11=BOTTOM, %add10=BOTTOM, %add11=BOTTOM
+  %rem = srem i32 %add11, 3 ---> %add11=BOTTOM, %rem=BOTTOM
+  store i32 %rem, i32* %result, align 4 ---> %rem=BOTTOM, %result=BOTTOM
+  %12 = load i32, i32* %depth, align 4 ---> %12=2, %depth=2
+  %call = call noundef i32 @_Z20calculateDepthFactoriRi(i32 noundef %12, i32* noundef nonnull align 4 dereferenceable(4) %val) ---> %12=2, %call=TOP, %val=BOTTOM
+  store i32 %call, i32* %factor, align 4 ---> %call=TOP, %factor=TOP
+  %call12 = call noundef nonnull align 8 dereferenceable(8) %"class.std::basic_ostream"* @_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc(%"class.std::basic_ostream"* noundef nonnull align 8 dereferenceable(8) @_ZSt4cout, i8* noundef getelementptr inbounds ([7 x i8], [7 x i8]* @.str, i64 0, i64 0)) ---> %_ZSt4cout=BOTTOM, %call12=TOP
+  %13 = load i32, i32* %i, align 4 ---> %13=BOTTOM, %i=BOTTOM
+  %call13 = call noundef nonnull align 8 dereferenceable(8) %"class.std::basic_ostream"* @_ZNSolsEi(%"class.std::basic_ostream"* noundef nonnull align 8 dereferenceable(8) %call12, i32 noundef %13) ---> %13=BOTTOM, %call12=BOTTOM, %call13=TOP
+  %call14 = call noundef nonnull align 8 dereferenceable(8) %"class.std::basic_ostream"* @_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc(%"class.std::basic_ostream"* noundef nonnull align 8 dereferenceable(8) %call13, i8* noundef getelementptr inbounds ([3 x i8], [3 x i8]* @.str.1, i64 0, i64 0)) ---> %call13=BOTTOM, %call14=TOP
+  %14 = load i32, i32* %j, align 4 ---> %14=BOTTOM, %j=BOTTOM
+  %call15 = call noundef nonnull align 8 dereferenceable(8) %"class.std::basic_ostream"* @_ZNSolsEi(%"class.std::basic_ostream"* noundef nonnull align 8 dereferenceable(8) %call14, i32 noundef %14) ---> %14=BOTTOM, %call14=BOTTOM, %call15=TOP
+  %call16 = call noundef nonnull align 8 dereferenceable(8) %"class.std::basic_ostream"* @_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc(%"class.std::basic_ostream"* noundef nonnull align 8 dereferenceable(8) %call15, i8* noundef getelementptr inbounds ([3 x i8], [3 x i8]* @.str.1, i64 0, i64 0)) ---> %call15=BOTTOM, %call16=TOP
+  %15 = load i32, i32* %k, align 4 ---> %15=BOTTOM, %k=BOTTOM
+  %call17 = call noundef nonnull align 8 dereferenceable(8) %"class.std::basic_ostream"* @_ZNSolsEi(%"class.std::basic_ostream"* noundef nonnull align 8 dereferenceable(8) %call16, i32 noundef %15) ---> %15=BOTTOM, %call16=BOTTOM, %call17=TOP
+  %call18 = call noundef nonnull align 8 dereferenceable(8) %"class.std::basic_ostream"* @_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc(%"class.std::basic_ostream"* noundef nonnull align 8 dereferenceable(8) %call17, i8* noundef getelementptr inbounds ([3 x i8], [3 x i8]* @.str.1, i64 0, i64 0)) ---> %call17=BOTTOM, %call18=TOP
+  %16 = load i32, i32* %l, align 4 ---> %16=BOTTOM, %l=BOTTOM
+  %call19 = call noundef nonnull align 8 dereferenceable(8) %"class.std::basic_ostream"* @_ZNSolsEi(%"class.std::basic_ostream"* noundef nonnull align 8 dereferenceable(8) %call18, i32 noundef %16) ---> %16=BOTTOM, %call18=BOTTOM, %call19=TOP
+  %call20 = call noundef nonnull align 8 dereferenceable(8) %"class.std::basic_ostream"* @_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc(%"class.std::basic_ostream"* noundef nonnull align 8 dereferenceable(8) %call19, i8* noundef getelementptr inbounds ([11 x i8], [11 x i8]* @.str.2, i64 0, i64 0)) ---> %call19=BOTTOM, %call20=TOP
+  %17 = load i32, i32* %result, align 4 ---> %17=BOTTOM, %result=BOTTOM
+  %cmp21 = icmp eq i32 %17, 0 ---> %17=BOTTOM, %cmp21=BOTTOM
+  br i1 %cmp21, label %if.then, label %if.end ---> %cmp21=BOTTOM
+--------------------
+  %call22 = call noundef nonnull align 8 dereferenceable(8) %"class.std::basic_ostream"* @_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_c(%"class.std::basic_ostream"* noundef nonnull align 8 dereferenceable(8) @_ZSt4cout, i8 noundef signext 42) ---> %42=, %_ZSt4cout=BOTTOM, %call22=TOP
+  %call23 = call noundef nonnull align 8 dereferenceable(8) %"class.std::basic_ostream"* @_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc(%"class.std::basic_ostream"* noundef nonnull align 8 dereferenceable(8) %call22, i8* noundef getelementptr inbounds ([11 x i8], [11 x i8]* @.str.3, i64 0, i64 0)) ---> %call22=BOTTOM, %call23=TOP
+  %18 = load i32, i32* %factor, align 4 ---> %18=TOP, %factor=TOP
+  %call24 = call noundef nonnull align 8 dereferenceable(8) %"class.std::basic_ostream"* @_ZNSolsEi(%"class.std::basic_ostream"* noundef nonnull align 8 dereferenceable(8) %call23, i32 noundef %18) ---> %18=TOP, %call23=BOTTOM, %call24=TOP
+  %call25 = call noundef nonnull align 8 dereferenceable(8) %"class.std::basic_ostream"* @_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc(%"class.std::basic_ostream"* noundef nonnull align 8 dereferenceable(8) %call24, i8* noundef getelementptr inbounds ([2 x i8], [2 x i8]* @.str.4, i64 0, i64 0)) ---> %call24=BOTTOM, %call25=TOP
+  %call26 = call noundef nonnull align 8 dereferenceable(8) %"class.std::basic_ostream"* @_ZNSolsEPFRSoS_E(%"class.std::basic_ostream"* noundef nonnull align 8 dereferenceable(8) %call25, %"class.std::basic_ostream"* (%"class.std::basic_ostream"*)* noundef @_ZSt4endlIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_) ---> %_ZSt4endlIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_=BOTTOM, %call25=BOTTOM, %call26=TOP
+  br label %for.end
+--------------------
+  %19 = load i32, i32* %result, align 4 ---> %19=BOTTOM, %result=BOTTOM
+  %cmp27 = icmp eq i32 %19, 1 ---> %19=BOTTOM, %cmp27=BOTTOM
+  br i1 %cmp27, label %if.then28, label %if.end34 ---> %cmp27=BOTTOM
+--------------------
+  %call29 = call noundef nonnull align 8 dereferenceable(8) %"class.std::basic_ostream"* @_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_c(%"class.std::basic_ostream"* noundef nonnull align 8 dereferenceable(8) @_ZSt4cout, i8 noundef signext 35) ---> %35=, %_ZSt4cout=BOTTOM, %call29=TOP
+  %call30 = call noundef nonnull align 8 dereferenceable(8) %"class.std::basic_ostream"* @_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc(%"class.std::basic_ostream"* noundef nonnull align 8 dereferenceable(8) %call29, i8* noundef getelementptr inbounds ([11 x i8], [11 x i8]* @.str.3, i64 0, i64 0)) ---> %call29=BOTTOM, %call30=TOP
+  %20 = load i32, i32* %factor, align 4 ---> %20=TOP, %factor=TOP
+  %call31 = call noundef nonnull align 8 dereferenceable(8) %"class.std::basic_ostream"* @_ZNSolsEi(%"class.std::basic_ostream"* noundef nonnull align 8 dereferenceable(8) %call30, i32 noundef %20) ---> %20=TOP, %call30=BOTTOM, %call31=TOP
+  %call32 = call noundef nonnull align 8 dereferenceable(8) %"class.std::basic_ostream"* @_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc(%"class.std::basic_ostream"* noundef nonnull align 8 dereferenceable(8) %call31, i8* noundef getelementptr inbounds ([2 x i8], [2 x i8]* @.str.4, i64 0, i64 0)) ---> %call31=BOTTOM, %call32=TOP
+  %call33 = call noundef nonnull align 8 dereferenceable(8) %"class.std::basic_ostream"* @_ZNSolsEPFRSoS_E(%"class.std::basic_ostream"* noundef nonnull align 8 dereferenceable(8) %call32, %"class.std::basic_ostream"* (%"class.std::basic_ostream"*)* noundef @_ZSt4endlIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_) ---> %_ZSt4endlIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_=BOTTOM, %call32=BOTTOM, %call33=TOP
+  br label %for.end
+--------------------
+  %21 = load i32, i32* %result, align 4 ---> %21=BOTTOM, %result=BOTTOM
+  %cmp35 = icmp eq i32 %21, 2 ---> %21=BOTTOM, %cmp35=BOTTOM
+  br i1 %cmp35, label %if.then36, label %if.else ---> %cmp35=BOTTOM
+--------------------
+  %call37 = call noundef nonnull align 8 dereferenceable(8) %"class.std::basic_ostream"* @_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_c(%"class.std::basic_ostream"* noundef nonnull align 8 dereferenceable(8) @_ZSt4cout, i8 noundef signext 64) ---> %64=, %_ZSt4cout=BOTTOM, %call37=TOP
+  %call38 = call noundef nonnull align 8 dereferenceable(8) %"class.std::basic_ostream"* @_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc(%"class.std::basic_ostream"* noundef nonnull align 8 dereferenceable(8) %call37, i8* noundef getelementptr inbounds ([11 x i8], [11 x i8]* @.str.3, i64 0, i64 0)) ---> %call37=BOTTOM, %call38=TOP
+  %22 = load i32, i32* %factor, align 4 ---> %22=TOP, %factor=TOP
+  %call39 = call noundef nonnull align 8 dereferenceable(8) %"class.std::basic_ostream"* @_ZNSolsEi(%"class.std::basic_ostream"* noundef nonnull align 8 dereferenceable(8) %call38, i32 noundef %22) ---> %22=TOP, %call38=BOTTOM, %call39=TOP
+  %call40 = call noundef nonnull align 8 dereferenceable(8) %"class.std::basic_ostream"* @_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc(%"class.std::basic_ostream"* noundef nonnull align 8 dereferenceable(8) %call39, i8* noundef getelementptr inbounds ([2 x i8], [2 x i8]* @.str.4, i64 0, i64 0)) ---> %call39=BOTTOM, %call40=TOP
+  %call41 = call noundef nonnull align 8 dereferenceable(8) %"class.std::basic_ostream"* @_ZNSolsEPFRSoS_E(%"class.std::basic_ostream"* noundef nonnull align 8 dereferenceable(8) %call40, %"class.std::basic_ostream"* (%"class.std::basic_ostream"*)* noundef @_ZSt4endlIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_) ---> %_ZSt4endlIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_=BOTTOM, %call40=BOTTOM, %call41=TOP
+  br label %for.end
+--------------------
+  %call42 = call noundef nonnull align 8 dereferenceable(8) %"class.std::basic_ostream"* @_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_c(%"class.std::basic_ostream"* noundef nonnull align 8 dereferenceable(8) @_ZSt4cout, i8 noundef signext 63) ---> %63=, %_ZSt4cout=BOTTOM, %call42=TOP
+  %call43 = call noundef nonnull align 8 dereferenceable(8) %"class.std::basic_ostream"* @_ZNSolsEPFRSoS_E(%"class.std::basic_ostream"* noundef nonnull align 8 dereferenceable(8) %call42, %"class.std::basic_ostream"* (%"class.std::basic_ostream"*)* noundef @_ZSt4endlIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_) ---> %_ZSt4endlIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_=BOTTOM, %call42=BOTTOM, %call43=TOP
+  br label %if.end44
+--------------------
+  br label %for.inc
+--------------------
+  %23 = load i32, i32* %l, align 4 ---> %23=BOTTOM, %l=BOTTOM
+  %inc = add nsw i32 %23, 1 ---> %23=BOTTOM, %inc=BOTTOM
+  store i32 %inc, i32* %l, align 4 ---> %inc=BOTTOM, %l=BOTTOM
+  br label %for.cond7, !llvm.loop !4
+--------------------
+  br label %for.inc45
+--------------------
+  %24 = load i32, i32* %k, align 4 ---> %24=BOTTOM, %k=BOTTOM
+  %inc46 = add nsw i32 %24, 1 ---> %24=BOTTOM, %inc46=BOTTOM
+  store i32 %inc46, i32* %k, align 4 ---> %inc46=BOTTOM, %k=BOTTOM
+  br label %for.cond4, !llvm.loop !6
+--------------------
+  br label %for.inc48
+--------------------
+  %25 = load i32, i32* %j, align 4 ---> %25=BOTTOM, %j=BOTTOM
+  %inc49 = add nsw i32 %25, 1 ---> %25=BOTTOM, %inc49=BOTTOM
+  store i32 %inc49, i32* %j, align 4 ---> %inc49=BOTTOM, %j=BOTTOM
+  br label %for.cond1, !llvm.loop !7
+--------------------
+  br label %for.inc51
+--------------------
+  %26 = load i32, i32* %i, align 4 ---> %26=BOTTOM, %i=BOTTOM
+  %inc52 = add nsw i32 %26, 1 ---> %26=BOTTOM, %inc52=BOTTOM
+  store i32 %inc52, i32* %i, align 4 ---> %i=BOTTOM, %inc52=BOTTOM
+  br label %for.cond, !llvm.loop !8
+--------------------
+  ret i32 0
+
+
