@@ -1,0 +1,7 @@
+{
+  "vectorAdd": [
+    {"name": "A", "R": true, "W": false},
+    {"name": "B", "R": true, "W": false},
+    {"name": "C", "R": true, "W": true}
+  ]
+}

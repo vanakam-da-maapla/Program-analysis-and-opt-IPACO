@@ -1,0 +1,10 @@
+main:166  ->  matmul_sh(%55, %56, %57, %58, %59, %60)
+          arg0 (A) : READ
+          arg1 (B) : READ
+          arg2 (C) : WRITE
+
+main:168  ->  matmul_sh1(%79, %80, %81, %82, %83, %84)
+          arg0 (A) : READ
+          arg1 (B) : READ
+          arg2 (C) : READ WRITE
+
