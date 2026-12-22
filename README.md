@@ -1,64 +1,40 @@
-# Program Analysis and Optimization (IPACO)
+# Program Analysis and Compiler Optimization: LLVM and PyTorch 2
 
-This repository contains assignments and project work completed as part of the **Program Analysis and Optimization (CS5863)** course at the Indian Institute of Technology Hyderabad (IITH).
+LLVM analysis passes, plus a study of how to cut recompilation and runtime overhead in `torch.compile`.
 
-The coursework focuses on understanding program behavior, analyzing computational performance, identifying optimization opportunities, and improving the efficiency of software implementations.
+Coursework for **CS5863**, IIT Hyderabad.
 
-## Repository Structure
+## Project: optimizing `torch.compile`
+Team: Atreay Kukanur, Atharva Kale, Shanmugavignesh.
 
-```text
-Program_analysis_and_opt-IPACO-CS5863/
-│
-├── assignments/
-│   └── Course assignments and implementations
-│
-├── CPU_mem_opt/
-│   └── CPU memory optimization
-│
-├── hotshape_opt/
-│   └── hotshape_code/
-│       └── HotShape optimization implementation
-│
-├── s2d/
-│   └── S2D implementation
-│
-├── report.pdf
-│
-└── README.md
-```
+| Component | Idea |
+|---|---|
+| [`s2d/`](s2d/) | Static analysis of the `DataLoader` predicts which input dimensions will change, and marks them dynamic early |
+| [`hotshape_opt/`](hotshape_opt/) | Profile-guided routing: frequent input shapes get specialized code, rare ones a generic fallback |
+| [`CPU_mem_opt/`](CPU_mem_opt/) | Compares NCHW and NHWC memory layouts on CPU |
+
+### Selected results
+- **Static-to-dynamic:** up to 2.1x faster in some runs (for example ResNet50 with a custom batch sampler and collate function).
+- **Trade-off:** in longer runs DenseNet121 slowed to 0.88x, because generic code costs more on every execution.
+- **Memory layout:** up to 1.2x inference speedup at batch sizes 1–2.
+
+Full method and tables: [`report.pdf`](report.pdf).
 
 ## Assignments
+| Assignment | What it does | Concepts |
+|---|---|---|
+| [0: LLVM IR study](assignments/assignment_0/) | Maps LLVM IR instructions back to the C source that produced them | IR reading |
+| [1: Constant propagation](assignments/assignment_1-constant_propagation/) | LLVM pass that tracks which values are known constants | Dataflow analysis |
+| [2: May-alias analysis](assignments/assignment_2/) | Intra-procedural, flow-sensitive pass reporting which pointers may refer to the same object | Pointer analysis |
+| [Lab: CUDA synchronization profiler](assignments/assignment_lab/) | LLVM pass that finds barriers and memory fences in GPU kernels and checks whether they sit in loops or conditionals | Loop info, post-dominators, NVVM IR |
+| [Lab practice](assignments/assignment_lab_practice/) | Practice call-site pass and CUDA test programs | LLVM pass basics |
 
-The `assignments/` directory contains the practical coursework completed throughout the course. These assignments provide hands-on experience with program analysis and optimization concepts, focusing on understanding program execution, identifying performance bottlenecks, and exploring techniques to improve computational efficiency.
+## Run the static-to-dynamic optimizer
+```bash
+pip install torch torchvision
+cd s2d
+python smart_compile.py
+```
+To use it on your own model, wrap it with `smart_compile(model)`. See [`s2d/README.md`](s2d/README.md).
 
-The assignments involve implementing and evaluating optimization approaches and studying their impact on program performance.
-
-## Project
-
-The project explores different aspects of program and memory optimization through the following components:
-
-### 1. CPU Memory Optimization (`CPU_mem_opt/`)
-
-Focuses on optimizing memory-related operations in CPU-based programs. This component explores memory access behavior and opportunities to improve execution efficiency through better memory utilization and access patterns.
-
-### 2. HotShape Optimization (`hotshape_opt/`)
-
-Contains the HotShape-related optimization implementation. This component focuses on the optimization work associated with HotShape, with its source code maintained under `hotshape_code/`.
-
-### 3. S2D (`s2d/`)
-
-Contains the S2D implementation, forming another component of the overall project work.
-
-### Project Report
-
-The `report.pdf` provides the consolidated documentation of the project, including its approach, implementation, and analysis.
-
-## Course Information
-
-- **Course:** Program Analysis and Optimization (IPACO)
-- **Course Code:** CS5863
-- **Institution:** Indian Institute of Technology Hyderabad (IITH)
-
----
-
-*This repository serves as a collection of coursework and project implementations exploring program analysis, performance evaluation, and optimization techniques using LLVM and other compiler tools.*
+**Skills:** LLVM passes, dataflow analysis, PyTorch 2 / TorchDynamo, profile-guided optimization, benchmarking
